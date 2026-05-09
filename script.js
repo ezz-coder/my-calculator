@@ -1,0 +1,12 @@
+const display = document.getElementById('display');
+function appendToDisplay(val) { display.value += val; }
+function clearDisplay() { display.value = ""; }
+function deleteLast() { display.value = display.value.slice(0, -1); }
+function calculate() {
+    try {
+        display.value = eval(display.value);
+    } catch (e) {
+        display.value = "Error";
+        setTimeout(clearDisplay, 1000);
+    }
+}
